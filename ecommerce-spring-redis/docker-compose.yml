@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: .              # <-- carpeta con tu Dockerfile y pom.xml
+      dockerfile: Dockerfile  # <-- opcional si el nombre es "Dockerfile"
+    image: ecommerce-backend:latest   # opcional, para dejar la etiqueta local
+    container_name: ecommerce-backend
+    environment:
+      REDIS_HOST: redis       # <-- usa el nombre del servicio Redis en la red de compose
+      REDIS_PORT: 6379
+    ports:
+      - "8080:8080"           # <-- publica el puerto al host
+    depends_on:
+      redis:
+        condition: service_healthy
+

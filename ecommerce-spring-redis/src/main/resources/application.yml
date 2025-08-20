@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ecommerce
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-key-change-this-secret-key}
+    expiration: 86400000
+
+promo:
+  window:
+    start: 2025-08-15T00:00:00Z
+    end: 2025-08-31T23:59:59Z
+  frequent:
+    min-orders: 5

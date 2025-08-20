@@ -1,0 +1,21 @@
+<div class="app-shell" *ngIf="auth.isLoggedIn(); else loginOnly">
+  <aside class="sidebar">
+    <h3>Ecommerce</h3>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/products" routerLinkActive="active">Productos</a>
+      <a routerLink="/orders" routerLinkActive="active">Órdenes</a>
+      <a routerLink="/reports" routerLinkActive="active">Reportes</a>
+      <a routerLink="/users" routerLinkActive="active">Usuarios</a>
+    </nav>
+    <div style="position:absolute; bottom:16px;">
+      <button class="btn secondary" (click)="auth.logout()">Salir</button>
+    </div>
+  </aside>
+  <main class="main">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+<ng-template #loginOnly>
+  <router-outlet></router-outlet>
+</ng-template>

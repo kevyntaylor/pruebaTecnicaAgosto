@@ -1,0 +1,63 @@
+<header class="topbar">
+  <h2>Productos</h2>
+  <div class="toolbar">
+    <button class="btn" (click)="new()">Nuevo</button>
+    <button class="btn secondary" (click)="reload()">Refrescar</button>
+  </div>
+</header>
+
+<div class="card">
+  <div class="grid cols-3">
+    <input class="input" placeholder="Buscar por nombre..." [(ngModel)]="filters.q">
+    <input class="input" placeholder="Categoría" [(ngModel)]="filters.category">
+    <select class="input" [(ngModel)]="filters.active">
+      <option [ngValue]="undefined">Todos</option>
+      <option [ngValue]="true">Activos</option>
+      <option [ngValue]="false">Inactivos</option>
+    </select>
+    <input class="input" placeholder="Precio mínimo" type="number" [(ngModel)]="filters.minPrice">
+    <input class="input" placeholder="Precio máximo" type="number" [(ngModel)]="filters.maxPrice">
+    <button class="btn" (click)="search()">Buscar</button>
+  </div>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead><tr><th>SKU</th><th>Nombre</th><th>Cat.</th><th>Precio</th><th>Stock</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of data">
+        <td>{{p.sku}}</td>
+        <td>{{p.name}}</td>
+        <td>{{p.category}}</td>
+        <td>{{p.price | number:'1.2-2'}}</td>
+        <td>{{p.stock}}</td>
+        <td><span class="status-pill" [class.active]="p.active">{{p.active ? 'Activo' : 'Inactivo'}}</span></td>
+        <td style="text-align:right">
+          <button class="btn secondary" (click)="edit(p)">Editar</button>
+          <button class="btn" (click)="del(p)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" *ngIf="form">
+  <h3>{{form.id ? 'Editar' : 'Nuevo'}} producto</h3>
+  <div class="grid cols-3">
+    <label>SKU<input class="input" [(ngModel)]="form.sku"></label>
+    <label>Nombre<input class="input" [(ngModel)]="form.name"></label>
+    <label>Categoría<input class="input" [(ngModel)]="form.category"></label>
+    <label>Precio<input class="input" type="number" [(ngModel)]="form.price"></label>
+    <label>Stock<input class="input" type="number" [(ngModel)]="form.stock"></label>
+    <label>Activo
+      <select class="input" [(ngModel)]="form.active">
+        <option [ngValue]="true">Sí</option>
+        <option [ngValue]="false">No</option>
+      </select>
+    </label>
+  </div>
+  <div class="toolbar">
+    <button class="btn" (click)="save()">Guardar</button>
+    <button class="btn secondary" (click)="cancel()">Cancelar</button>
+  </div>
+</div>

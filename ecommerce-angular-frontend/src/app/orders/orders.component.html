@@ -1,0 +1,22 @@
+<header class="topbar">
+  <h2>Órdenes</h2>
+  <div class="toolbar">
+    <button class="btn" (click)="random()">Pedido aleatorio</button>
+    <button class="btn secondary" (click)="reload()">Refrescar</button>
+  </div>
+</header>
+
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Fecha</th><th>Estado</th><th>Items</th><th style="text-align:right">Subtotal</th><th style="text-align:right">Total</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let o of data">
+        <td>{{o.createdAt | date:'short'}}</td>
+        <td><span class="status-pill">{{o.status}}</span></td>
+        <td>{{o.items?.length}}</td>
+        <td style="text-align:right">{{o.subtotal|number:'1.2-2'}}</td>
+        <td style="text-align:right">{{o.total|number:'1.2-2'}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

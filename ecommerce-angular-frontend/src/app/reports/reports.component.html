@@ -1,0 +1,16 @@
+<header class="topbar"><h2>Reportes</h2></header>
+<div class="grid cols-2">
+  <div class="card">
+    <h3>Productos activos</h3>
+    <ul><li *ngFor="let p of data?.activeProducts">{{p.name}} ({{p.sku}})</li></ul>
+  </div>
+  <div class="card">
+    <h3>Top 5 más vendidos</h3>
+    <ol><li *ngFor="let id of data?.topProducts">{{id}}</li></ol>
+    <small>IDs de producto (puedes resolverlos a nombres consultando el catálogo).</small>
+  </div>
+  <div class="card">
+    <h3>Top 5 clientes frecuentes</h3>
+    <ol><li *ngFor="let id of data?.topCustomers">{{id}}</li></ol>
+  </div>
+</div>

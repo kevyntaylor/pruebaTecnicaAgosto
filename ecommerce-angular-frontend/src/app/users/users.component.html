@@ -1,0 +1,42 @@
+<header class="topbar">
+  <h2>Usuarios</h2>
+  <div class="toolbar">
+    <button class="btn" (click)="new()">Nuevo</button>
+    <button class="btn secondary" (click)="reload()">Refrescar</button>
+  </div>
+</header>
+
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Email</th><th>Rol</th><th>Órdenes</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let u of data">
+        <td>{{u.email}}</td>
+        <td>{{u.role}}</td>
+        <td>{{u.completedOrders || 0}}</td>
+        <td style="text-align:right">
+          <button class="btn secondary" (click)="edit(u)">Editar</button>
+          <button class="btn" (click)="del(u)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" *ngIf="form">
+  <h3>{{form.id ? 'Editar' : 'Nuevo'}} usuario</h3>
+  <div class="grid cols-3">
+    <label>Email<input class="input" [(ngModel)]="form.email"></label>
+    <label>Rol
+      <select class="input" [(ngModel)]="form.role">
+        <option>USER</option>
+        <option>ADMIN</option>
+      </select>
+    </label>
+    <label>Órdenes completadas<input class="input" type="number" [(ngModel)]="form.completedOrders"></label>
+  </div>
+  <div class="toolbar">
+    <button class="btn" (click)="save()">Guardar</button>
+    <button class="btn secondary" (click)="cancel()">Cancelar</button>
+  </div>
+</div>

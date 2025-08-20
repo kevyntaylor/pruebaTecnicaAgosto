@@ -1,0 +1,19 @@
+<header class="topbar"><h2>Dashboard</h2></header>
+<div class="grid cols-3">
+  <div class="card">
+    <h3>Productos activos</h3>
+    <p style="font-size:32px; margin:6px 0;">{{activeCount}}</p>
+  </div>
+  <div class="card">
+    <h3>Top 5 vendidos</h3>
+    <ol>
+      <li *ngFor="let p of topProducts">{{p}}</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Top 5 clientes</h3>
+    <ol>
+      <li *ngFor="let u of topCustomers">{{u}}</li>
+    </ol>
+  </div>
+</div>

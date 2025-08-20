@@ -1,0 +1,18 @@
+<div class="main" style="max-width:420px;margin:10vh auto;">
+  <div class="card">
+    <h2>Iniciar sesión</h2>
+    <form (ngSubmit)="onSubmit()" #f="ngForm" class="grid">
+      <label>Email
+        <input class="input" name="email" [(ngModel)]="email" required type="email" />
+      </label>
+      <label>Contraseña
+        <input class="input" name="password" [(ngModel)]="password" required type="password" />
+      </label>
+      <div class="toolbar">
+        <button class="btn" type="submit" [disabled]="loading">{{ loading ? 'Ingresando...' : 'Entrar' }}</button>
+        <button class="btn secondary" type="button" (click)="seed()">Crear usuario demo</button>
+      </div>
+      <p *ngIf="error" style="color:#b91c1c">{{error}}</p>
+    </form>
+  </div>
+</div>
